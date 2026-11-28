@@ -40,7 +40,8 @@ daneel -i <input_file> --transit [--output planet.png]
 
 - `-i, --input`: Input parameter file (required)
 - `-t, --transit`: Generate a transit light curve from the YAML input
-- `-d, --detect`: Reserved for the course detection exercise
+- `-d, --detect`: Training a specific classifier model for a specific data set 
+- `-b, --best`: searching for the best hypeparameters of the given classifier method
 - `-a, --atmosphere`: Reserved for the course atmosphere exercise
 - `-o, --output`: Output path for the transit plot (default: `lc.png`)
 
@@ -51,15 +52,28 @@ daneel -i <input_file> --transit [--output planet.png]
 daneel -i examples/params.yaml --transit --output planet.png
 
 # Run atmospheric characterization
-daneel -i examples/params.yaml --detect
+daneel -i examples/params.yaml --atmosphere
 
 # Run both detection and atmospheric analysis
-daneel -i examples/params.yaml --atmosphere
+daneel -i examples/params.yaml --detect
 ```
 
 ## Input File Format
 
-The input file should be a YAML file containing the necessary parameters for the analysis.
+The input file should be a YAML file containing the necessary parameters for the analysis. Adding more than one file is possible as long as there is consistency with the number of output
+
+### Examples
+
+```bash
+# Create a light curve for different exoplanets on the same image 
+daneel -i examples/params.yaml examples/params.yaml  --transit --output planet.png 
+
+# Run detection of exoplanets with different classifier methods (show is needed to see the performance)
+daneel -i examples/params.yaml --detect cnn rf tree show 
+
+# Run dection with different hyperparameters on the same classifier method
+daneel -i examples/params.yaml examples/params2.yaml --detect tree
+```
 
 ## Development
 
