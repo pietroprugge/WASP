@@ -1274,9 +1274,9 @@ class CnnClassifier:
         param_grid = {
             "loss": ["focal", "bce"],
             "lr": [1e-3,5e-4],
-            #"dropout_dense": [0.2, 0.4],
-            #"l2_reg": [0.001, 0.005],
-            #"activationF": ["relu","gelu"]
+            "dropout_dense": [0.2, 0.4],
+            "l2_reg": [0.001, 0.005],
+            "activationF": ["relu","gelu"]
         }
 
         grid = GridSearchCV(

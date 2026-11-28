@@ -15,9 +15,9 @@ classifier:
     oob_score: true
   tree:
     max_depth: 10
-    min_samples_split: 12
-    min_samples_leaf: 20
-    ccp_alpha: 0.01
+    min_samples_split: 5
+    min_samples_leaf: 10
+    ccp_alpha: 0.02
     class_weight: null #no augumentation
   cnn:
     cnn_type: "cnn4" #we can choose between 4 different cnn to use 
