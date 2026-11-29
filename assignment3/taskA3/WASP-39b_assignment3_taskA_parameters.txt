@@ -1,0 +1,41 @@
+Assignment 3 - Task A
+Planet: WASP-39 b
+TauREx version: 3.4.0
+
+PLANETARY AND STELLAR PARAMETERS
+Planet mass: 0.28 Jupiter masses
+Planet radius: 1.25 Jupiter radii
+Stellar radius: 0.895 Solar radii
+Stellar temperature: 5460 K
+
+ATMOSPHERIC PARAMETERS
+Temperature: 1116 K (isothermal)
+Number of layers: 100
+Minimum pressure: 1e-04 Pa
+Maximum pressure: 1e+06 Pa
+Fill gases: H2, He
+He/H2 fill-gas ratio parameter: 0.17
+
+MOLECULAR ABUNDANCES (constant mixing ratios)
+Random seed: 42
+Sampling: log-uniform in [1e-8, 1e-2]
+H2O: 4.4028743467e-04
+CH4: 4.2980418363e-06
+CO2: 1.4177103811e-03
+CO: 1.5282984560e-04
+
+RADIATIVE CONTRIBUTIONS
+Molecular absorption: H2O, CH4, CO2, CO
+Collision-induced absorption: H2-H2, H2-He
+Rayleigh scattering
+Opacity directory: /ca25/ext_volume/group9_/data/xsecs
+CIA directory: /ca25/ext_volume/group9_/data/cia/hitran
+
+SPECTRAL OUTPUT
+Binning: FluxBinner of native tm.model() spectrum
+Native spectral points (not saved): 76744
+Binned spectral points (saved): 1000
+Wavelength range: 0.398107 - 12.589254 um
+Bin grid: logspace(-0.4, 1.1, 1000) um
+Transit depth: (Rp/Rs)^2, fractional
+Constant uncertainty: 10 ppm = 1e-5 fractional
