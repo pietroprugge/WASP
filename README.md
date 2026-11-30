@@ -41,6 +41,7 @@ daneel -i <input_file> --transit [--output planet.png]
 - `-i, --input`: Input parameter file (required)
 - `-t, --transit`: Generate a transit light curve from the YAML input
 - `-d, --detect`: Training a specific classifier model for a specific data set 
+- `--dream`: Training a specific data set with a Generative Adversarial Network 
 - `-b, --best`: searching for the best hypeparameters of the given classifier method
 - `-a, --atmosphere`: Reserved for the course atmosphere exercise
 - `-o, --output`: Output path for the transit plot (default: `lc.png`)
