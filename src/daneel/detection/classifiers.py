@@ -11,7 +11,6 @@ from sklearn.model_selection import GridSearchCV
 import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers, models, regularizers
-from scikeras.wrappers import KerasClassifier
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau, ModelCheckpoint
 import tensorflow.keras.backend as K
 from sklearn.calibration import CalibratedClassifierCV
@@ -1256,6 +1255,8 @@ class CnnClassifier:
                 verbose=1
             )
         ]
+        
+        from scikeras.wrappers import KerasClassifier
 
         clf = KerasClassifier(
             model=create_keras_model,

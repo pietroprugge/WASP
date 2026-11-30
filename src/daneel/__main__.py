@@ -2,9 +2,6 @@ import argparse
 from datetime import datetime, timezone
 from daneel.parameters import Parameters
 from pathlib import Path
-from daneel.detection import RandomForestClassifier
-from daneel.detection import TreemodelClassifier
-from daneel.detection import CnnClassifier
 
 def main():
     parser = argparse.ArgumentParser(description="Model and analyse exoplanet transits.")
@@ -88,6 +85,7 @@ def main():
                     tree = TreemodelClassifier(input_pars[c])
                     tree.run(show,name_files[c])
                 elif(args.detection[l] == "cnn"):
+                    from daneel.detection import CnnClassifier
                     cnn = CnnClassifier(input_pars[c])
                     cnn.run(show,name_files[c])
                 else:
@@ -111,6 +109,7 @@ def main():
                         tree = TreemodelClassifier(input_pars[c])
                         tree.evaluate_best_hyperparameters()
                     elif (args.best[l] == "cnn"):
+                        from daneel.detection import CnnClassifier
                         nne = CnnClassifier(input_pars[c])
                         nne.evaluate_best_hyperparameters(True)
 
