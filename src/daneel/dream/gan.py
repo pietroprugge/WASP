@@ -529,9 +529,10 @@ class DreamGAN:
 
 
 
+    
+ 
 
     def save_results_2d(self, history, output_dir, n_curves=8):
-        """Save 2D GAN weights, generated fluxes and diagnostic plots."""
 
         import matplotlib
         matplotlib.use("Agg")
@@ -546,7 +547,9 @@ class DreamGAN:
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
 
-        # Save trained network parameters.
+        # ============================================================
+        # 1. SAVE TRAINED MODELS
+        # ============================================================
         torch.save(
             self.generator_2d.state_dict(),
             output_dir / "generator_2d.pt",
@@ -556,18 +559,16 @@ class DreamGAN:
             output_dir / "discriminator_2d.pt",
         )
 
-        # Switch to inference mode and generate new 44x44 representations.
+        # ============================================================
+        # 2. GENERATE SYNTHETIC CURVES
+        # ============================================================
         self.generator_2d.eval()
 
         with torch.no_grad():
             noise = self.sample_latent(n_curves, self.generator_2d.latent_dim)
             synthetic_images = self.generator_2d(noise)
 
-        # Flatten the images, keep the first 1000 flux samples and
-        # undo the preprocessing scale.
-        synthetic_flux = self.reconstruct_generated_flux(
-            synthetic_images
-        )
+        synthetic_flux = self.reconstruct_generated_flux(synthetic_images)
 
         np.savez_compressed(
             output_dir / "generated_curves_2d.npz",
@@ -575,11 +576,15 @@ class DreamGAN:
             images=synthetic_images.detach().cpu().numpy(),
         )
 
-        # Load real curves using the same preprocessing as in training.
+        # ============================================================
+        # 3. LOAD REAL CURVES FOR COMPARISON
+        # ============================================================
         real_images = self.load_data_2d()[:n_curves]
         real_flux = self.reconstruct_generated_flux(real_images)
 
-        # Compare real and generated curves in their original 1D ordering.
+        # ============================================================
+        # 4. PLOT REAL VS GENERATED CURVES
+        # ============================================================
         fig, axes = plt.subplots(
             n_curves, 1,
             figsize=(11, 2.5 * n_curves),
@@ -591,39 +596,82 @@ class DreamGAN:
 
             ax.plot(
                 real_flux[i],
+                linewidth=1.2,
+                alpha=0.85,
                 label="Real TESS curve",
-                alpha=0.8,
             )
             ax.plot(
                 synthetic_flux[i],
+                linewidth=1.2,
+                alpha=0.85,
                 label="2D GAN-generated curve",
-                alpha=0.8,
             )
 
             ax.set_ylabel("Normalized flux")
             ax.set_xlabel("Sample index")
-            ax.legend()
+            ax.grid(alpha=0.25)
+            ax.legend(loc="best")
 
-        fig.tight_layout()
+        fig.suptitle("2D GAN — Real vs generated light curves", fontsize=14)
+        fig.tight_layout(rect=[0, 0, 1, 0.98])
         fig.savefig(
             output_dir / "real_vs_generated_2d.png",
             dpi=150,
         )
         plt.close(fig)
 
-        # Save losses and plot their evolution over the epochs.
+        # ============================================================
+        # 5. SAVE TRAINING HISTORY
+        # ============================================================
         np.savez_compressed(
             output_dir / "training_history_2d.npz",
             g_loss=history["g_loss"],
             d_loss=history["d_loss"],
         )
 
-        fig, ax = plt.subplots(figsize=(8, 5))
-        ax.plot(history["g_loss"], label="Generator")
-        ax.plot(history["d_loss"], label="Discriminator")
+        # ============================================================
+        # 6. PLOT SMOOTHED TRAINING LOSSES
+        # ============================================================
+        g_loss = np.asarray(history["g_loss"], dtype=float)
+        d_loss = np.asarray(history["d_loss"], dtype=float)
+        epochs = np.arange(1, len(g_loss) + 1)
+
+        window = 100
+        if len(g_loss) < window:
+            window = max(5, len(g_loss) // 5)
+
+        def moving_average(values, window):
+            return np.convolve(
+                values,
+                np.ones(window) / window,
+                mode="valid",
+            )
+
+        g_smooth = moving_average(g_loss, window)
+        d_smooth = moving_average(d_loss, window)
+        smooth_epochs = epochs[window - 1:]
+
+        fig, ax = plt.subplots(figsize=(9, 5))
+
+        ax.plot(
+            smooth_epochs,
+            g_smooth,
+            linewidth=2.4,
+            label="Generator",
+        )
+        ax.plot(
+            smooth_epochs,
+            d_smooth,
+            linewidth=2.4,
+            label="Discriminator",
+        )
+
+        ax.set_xscale("log")
         ax.set_xlabel("Epoch")
         ax.set_ylabel("Binary cross-entropy loss")
-        ax.legend()
+        ax.set_title("2D GAN — Smoothed training losses")
+        ax.grid(alpha=0.3)
+        ax.legend(loc="best")
 
         fig.tight_layout()
         fig.savefig(
@@ -634,45 +682,45 @@ class DreamGAN:
 
         print(f"2D GAN results saved to: {output_dir}")
 
-    def run(self):
-        """Run GAN training and save its results using YAML settings."""
 
+
+    def run(self):
+        
         cfg = self.dream_cfg
 
+        model = str(cfg.get("model", "2d")).lower()
+
+        if model != "2d":
+            raise ValueError(
+                "Only the 2D GAN is supported. Set dream.model to '2d'."
+            )
+
         epochs = int(cfg.get("epochs", 50))
-        batch_size = int(cfg.get("batch_size", 16))
+        batch_size = int(cfg.get("batch_size", 32))
         latent_dim = int(cfg.get("latent_dim", 100))
         learning_rate = float(cfg.get("learning_rate", 0.0002))
-        n_curves = int(cfg.get("n_curves", 4))
+        n_curves = int(cfg.get("n_curves", 8))
 
-        # YAML null becomes Python None, meaning no batch limit.
         max_batches = cfg.get("max_batches")
+
         if max_batches is not None:
             max_batches = int(max_batches)
 
         output_dir = cfg.get(
             "output_dir",
-            "assignment2/GAN_outputs/final"
+            "assignment2/GAN_outputs/2d",
         )
 
-        print("\n=== DANEEL: DREAM GAN ===")
+        print("\n=== DANEEL: 2D GAN ===")
         print(f"Dataset: {self.csv_path}")
         print(f"Epochs: {epochs}")
         print(f"Batch size: {batch_size}")
+        print(f"Latent dimension: {latent_dim}")
+        print(f"Learning rate: {learning_rate}")
         print(f"Device: {self.device}")
         print(f"Latent prior: {self.latent_prior}")
-        # run() connects the YAML configuration to training and output
-        # creation; it does not change the architecture itself.
-        # Select the 1D or 2D experiment from the YAML configuration.
-        # The default preserves the original 1D behavior.
-        model = str(cfg.get("model", "1d")).lower()
 
-        if model not in ("1d", "2d"):
-            raise ValueError("dream.model must be '1d' or '2d'.")
-
-        train_fn = self.train_model_2d if model == "2d" else self.train_model
-
-        history = train_fn(
+        history = self.train_model_2d(
             epochs=epochs,
             batch_size=batch_size,
             latent_dim=latent_dim,
@@ -680,15 +728,13 @@ class DreamGAN:
             max_batches=max_batches,
         )
 
-        save_fn = self.save_results_2d if model == "2d" else self.save_results
-
-        save_fn(
+        self.save_results_2d(
             history=history,
             output_dir=output_dir,
             n_curves=n_curves,
         )
 
-        print("GAN execution completed.")
+        print("2D GAN execution completed.")
 
     def load_data_2d(self):
     
