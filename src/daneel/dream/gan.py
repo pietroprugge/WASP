@@ -1,4 +1,3 @@
-"""Generative Adversarial Network for synthetic exoplanet transit light curves."""
 
 from pathlib import Path
 
@@ -8,8 +7,7 @@ import torch
 
 
 class DreamGAN:
-    """Generate synthetic transit light curves using a 2D GAN."""
-
+    
     def __init__(self, config: dict): #consturctor of the class, it takes a configuration dictionary as input
         # Accept either the complete YAML mapping (with a "dream" section) or that section directly, matching other daneel model classes.
         dream_cfg = config.get("dream", config)
@@ -42,14 +40,7 @@ class DreamGAN:
         if self.latent_prior == "normal":
             return torch.randn(batch_size, latent_dim, device=self.device)
 
-        #limit = np.sqrt(3.0)
-        return ( 2.0 * torch.rand(batch_size, latent_dim, device=self.device) - 1.0) #* limit
-
-
-
-
-
-
+        return ( 2.0 * torch.rand(batch_size, latent_dim, device=self.device) - 1.0) 
 
      
     def train_model_2d(
@@ -77,13 +68,10 @@ class DreamGAN:
             shuffle=True,
         )
 
-        # Keep the 2D networks separate from the original 1D networks.
         self.generator_2d = Generator2D(latent_dim).to(self.device)
         self.discriminator_2d = Discriminator2D().to(self.device)
 
         criterion = nn.BCELoss()
-
-        # Use the same optimizer settings as in the 1D experiment.
         optimizer_G = torch.optim.Adam(
             self.generator_2d.parameters(),
             lr=learning_rate,
@@ -116,9 +104,7 @@ class DreamGAN:
                 real = real.to(self.device)
                 current_batch_size = real.size(0)
 
-                # ====================================
                 # 1. TRAIN DISCRIMINATOR 2D
-                # ====================================
 
                 optimizer_D.zero_grad()
 
@@ -148,10 +134,8 @@ class DreamGAN:
                 loss_D.backward()
                 optimizer_D.step()
 
-                # ====================================
                 # 2. TRAIN GENERATOR 2D
-                # ====================================
-
+              
                 # Freeze D's weights while allowing gradients
                 # to propagate through D towards G.
                 for parameter in self.discriminator_2d.parameters():
@@ -194,12 +178,6 @@ class DreamGAN:
 
         return history
 
-
-
-
-
-
-    
  
 
     def save_results_2d(self, history, output_dir, n_curves=8):
@@ -217,9 +195,8 @@ class DreamGAN:
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
 
-        # ============================================================
         # 1. SAVE TRAINED MODELS
-        # ============================================================
+
         torch.save(
             self.generator_2d.state_dict(),
             output_dir / "generator_2d.pt",
@@ -229,9 +206,8 @@ class DreamGAN:
             output_dir / "discriminator_2d.pt",
         )
 
-        # ============================================================
         # 2. GENERATE SYNTHETIC CURVES
-        # ============================================================
+      
         self.generator_2d.eval()
 
         with torch.no_grad():
@@ -246,15 +222,14 @@ class DreamGAN:
             images=synthetic_images.detach().cpu().numpy(),
         )
 
-        # ============================================================
         # 3. LOAD REAL CURVES FOR COMPARISON
-        # ============================================================
+     
         real_images = self.load_data_2d()[:n_curves]
         real_flux = self.reconstruct_generated_flux(real_images)
 
-        # ============================================================
+      
         # 4. PLOT REAL VS GENERATED CURVES
-        # ============================================================
+     
         fig, axes = plt.subplots(
             n_curves, 1,
             figsize=(11, 2.5 * n_curves),
@@ -290,18 +265,18 @@ class DreamGAN:
         )
         plt.close(fig)
 
-        # ============================================================
+       
         # 5. SAVE TRAINING HISTORY
-        # ============================================================
+        
         np.savez_compressed(
             output_dir / "training_history_2d.npz",
             g_loss=history["g_loss"],
             d_loss=history["d_loss"],
         )
 
-        # ============================================================
+        
         # 6. PLOT SMOOTHED TRAINING LOSSES
-        # ============================================================
+        
         g_loss = np.asarray(history["g_loss"], dtype=float)
         d_loss = np.asarray(history["d_loss"], dtype=float)
         epochs = np.arange(1, len(g_loss) + 1)
@@ -358,12 +333,6 @@ class DreamGAN:
         
         cfg = self.dream_cfg
 
-        model = str(cfg.get("model", "2d")).lower()
-
-        if model != "2d":
-            raise ValueError(
-                "Only the 2D GAN is supported. Set dream.model to '2d'."
-            )
 
         epochs = int(cfg.get("epochs", 50))
         batch_size = int(cfg.get("batch_size", 32))
@@ -433,9 +402,9 @@ class DreamGAN:
         flux = flux[valid]
         err = err[valid]
 
-    # ---------------------------
+    
     # 1) Normalize flux block
-    # ---------------------------
+    
         baseline = np.median(flux, axis=1, keepdims=True)
         flux = flux / baseline
         flux = (flux - 1.0) / self.flux_scale
@@ -446,9 +415,8 @@ class DreamGAN:
         )
 
     
-    # ---------------------------
     # 2) Normalize uncertainty block
-    # ---------------------------
+
         self.err_min = float(err.min())
         self.err_max = float(err.max())
 
@@ -457,9 +425,9 @@ class DreamGAN:
 
         err = 2.0 * (err - self.err_min) / (self.err_max - self.err_min) - 1.0
 
-    # ---------------------------
+    
     # 3) Build 2000-vector
-    # ---------------------------
+    
         combined = np.concatenate([flux, err], axis=1)
 
     # Truncate 2000 -> 1936
@@ -490,9 +458,10 @@ class DreamGAN:
 
         return flux_reconstructed
 
-# ============================================================
+
+
 # GENERATOR
-# ============================================================
+
     
 import torch.nn as nn
 
@@ -500,7 +469,7 @@ import torch.nn as nn
 
 
 class Generator2D(nn.Module):
-    """Generate 44x44 synthetic light-curve representations."""
+    
 
     def __init__(self, latent_dim=100):
         super().__init__()
@@ -538,14 +507,14 @@ class Generator2D(nn.Module):
 
     def forward(self, z):
         return self.network(z)
-# ============================================================
+
 # DISCRIMINATOR
-# ============================================================
+
 
 
 
 class Discriminator2D(nn.Module):
-    """Classify real and generated 44x44 representations."""
+   
 
     def __init__(self):
         super().__init__()
