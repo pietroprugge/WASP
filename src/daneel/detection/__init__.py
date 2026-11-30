@@ -2,7 +2,7 @@
 
 from .data_process import *
 from .classifiers import RandomForestClassifier, TreemodelClassifier
-
+from .classifiers import CnnClassifier
 
 def __getattr__(name):
     """Load transit models only when explicitly requested."""
@@ -18,3 +18,4 @@ def __getattr__(name):
     raise AttributeError(
         f"module {__name__!r} has no attribute {name!r}"
     )
+

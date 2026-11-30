@@ -1,0 +1,74 @@
+ASSIGNMENT 2 - TASK E
+EVALUTATION BETWEEN RANDOM FOREST AND TREE MODEL
+============================================================
+
+Model used:
+  path: "data/tess_data.csv"
+  n_bins: 1000
+  samples_per_class: 350
+  use_scaler: True
+  random_state: 42
+  rf:                                      #hyperparameters used for random forest
+    n_estimators: 500
+    max_depth: 50          
+    min_samples_leaf: 5
+    max_features: "sqrt"
+    bootstrap: true
+    class_weight: null #no augumentation
+    n_jobs: -1
+    oob_score: true
+  tree:                                    #hyperparameters used for the tree model 
+    max_depth: 10
+    min_samples_split: 5
+    min_samples_leaf: 10
+    ccp_alpha: 0.02
+    class_weight: null #no augumentation
+
+RESULTS:
+
+============================================================
+TREE MODEL EVALUATION STATISTICS
+============================================================
+Optimal Threshold: 0.7755
+AUC-ROC: 0.7975
+Accuracy (at optimal threshold): 0.8307
+Precision (Planet): 0.7818
+
+Confusion Matrix:
+  TN= 71  FP= 24
+  FN=  8  TP= 86
+
+Classification report:
+              precision    recall  f1-score   support
+
+  Non-Planet     0.8987    0.7474    0.8161        95
+      Planet     0.7818    0.9149    0.8431        94
+
+    accuracy                         0.8307       189
+   macro avg     0.8403    0.8311    0.8296       189
+weighted avg     0.8406    0.8307    0.8295       189
+
+============================================================
+RANDOM FOREST EVALUATION STATISTICS
+============================================================
+OOB Score: 0.8129
+Optimal Threshold: 0.4845
+AUC-ROC: 0.9047
+Accuracy (at optimal threshold): 0.8624
+Precision (Planet): 0.8036
+
+Confusion Matrix:
+  TN= 73  FP= 22
+  FN=  4  TP= 90
+
+Classification report:
+              precision    recall  f1-score   support
+
+  Non-Planet     0.9481    0.7684    0.8488        95
+      Planet     0.8036    0.9574    0.8738        94
+
+    accuracy                         0.8624       189
+   macro avg     0.8758    0.8629    0.8613       189
+weighted avg     0.8762    0.8624    0.8612       189
+
+============================================================

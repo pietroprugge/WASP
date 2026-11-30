@@ -2,6 +2,9 @@ import argparse
 from datetime import datetime, timezone
 from daneel.parameters import Parameters
 from pathlib import Path
+from daneel.detection import RandomForestClassifier
+from daneel.detection import TreemodelClassifier
+from daneel.detection import CnnClassifier
 
 def main():
     parser = argparse.ArgumentParser(description="Model and analyse exoplanet transits.")
@@ -84,8 +87,11 @@ def main():
                     from daneel.detection import TreemodelClassifier
                     tree = TreemodelClassifier(input_pars[c])
                     tree.run(show,name_files[c])
+                elif(args.detection[l] == "cnn"):
+                    cnn = CnnClassifier(input_pars[c])
+                    cnn.run(show,name_files[c])
                 else:
-                    parser.error("detection CNN is not implemented yet; use --transit")
+                    parser.error("Method not implemented yet, pls come back layer or use cnn/tree/rf")
 
     elif args.best:
             if(len(args.best) != s and len(args.best)!=1 and s !=1):
@@ -104,8 +110,9 @@ def main():
                         from daneel.detection import TreemodelClassifier
                         tree = TreemodelClassifier(input_pars[c])
                         tree.evaluate_best_hyperparameters()
-                    else:
-                        parser.error("detection CNN is not implemented yet; use --transit")
+                    elif (args.best[l] == "cnn"):
+                        nne = CnnClassifier(input_pars[c])
+                        nne.evaluate_best_hyperparameters(True)
 
     elif args.dream:
         from daneel.dream import DreamGAN
