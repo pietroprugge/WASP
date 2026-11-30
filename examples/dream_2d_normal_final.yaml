@@ -1,0 +1,12 @@
+dream:
+  path: data/tess_data.csv
+  latent_prior: normal
+  flux_scale: 0.1
+  random_state: 42
+  latent_dim: 100
+  epochs: 500
+  batch_size: 32
+  learning_rate: 0.0002
+  max_batches: null
+  n_curves: 8
+  output_dir: assignment2/GAN_outputs/2d_normal_final

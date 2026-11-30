@@ -1,11 +1,7 @@
 import argparse
 from datetime import datetime, timezone
-from daneel.detection import Transit
-from daneel.detection import TransitModel
 from daneel.parameters import Parameters
 from pathlib import Path
-from daneel.detection import RandomForestClassifier
-from daneel.detection import TreemodelClassifier
 
 def main():
     parser = argparse.ArgumentParser(description="Model and analyse exoplanet transits.")
@@ -24,6 +20,7 @@ def main():
     actions.add_argument("-t", "--transit", action="store_true", help="Plot a transit light curve")
     actions.add_argument("-b", "--best", nargs = "+", type = str, choices = ["rf","cnn","tree"] , help="Finding best hyperparamters for our model")
     actions.add_argument("-d", "--detection", nargs = "+", type = str, choices = ["rf","cnn","tree","show"] , help="Run exoplanet detection")
+    actions.add_argument("--dream", action="store_true", help="Generate synthetic transit light curves using a GAN")
     actions.add_argument("-a", "--atmosphere", action="store_true", help="Run atmospheric characterisation")
     parser.add_argument("-o", "--output",nargs = "+", default="lc.png", help="Output image for --transit")
 
@@ -42,6 +39,7 @@ def main():
         name_files.append(Path(args.input_file[i]).name)
 
     if args.transit:
+        from daneel.detection import Transit
 
         #if the user gives us n input we have two options:
         #n input = n output ---> we produce n images corresponding to all the inputs the user gave us 
@@ -79,9 +77,11 @@ def main():
                 if(s == 1): c = 0
                 else: c = i
                 if args.detection[l] == "rf":
+                    from daneel.detection import RandomForestClassifier
                     rf = RandomForestClassifier(input_pars[c])
                     rf.run(show,name_files[c])
                 elif (args.detection[l] == "tree"):
+                    from daneel.detection import TreemodelClassifier
                     tree = TreemodelClassifier(input_pars[c])
                     tree.run(show,name_files[c])
                 else:
@@ -97,13 +97,22 @@ def main():
                     if(s == 1): c = 0
                     else: c = i
                     if args.best[l] == "rf":
+                        from daneel.detection import RandomForestClassifier
                         rf = RandomForestClassifier(input_pars[c])
                         rf.evaluate_best_hyperparameters()
                     elif (args.best[l] == "tree"):
+                        from daneel.detection import TreemodelClassifier
                         tree = TreemodelClassifier(input_pars[c])
                         tree.evaluate_best_hyperparameters()
                     else:
                         parser.error("detection CNN is not implemented yet; use --transit")
+
+    elif args.dream:
+        from daneel.dream import DreamGAN
+
+        for config in input_pars:
+            gan = DreamGAN(config)
+            gan.run()
 
     elif args.atmosphere:
         parser.error("atmospheric characterisation is not implemented yet; use --transit")
