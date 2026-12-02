@@ -3,6 +3,12 @@ from datetime import datetime, timezone
 from daneel.parameters import Parameters
 from pathlib import Path
 
+import os 
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
+stderr_fd = os.dup(2)
+devnull = os.open(os.devnull, os.O_WRONLY)
+os.dup2(devnull, 2)
+
 def main():
     parser = argparse.ArgumentParser(description="Model and analyse exoplanet transits.")
 
