@@ -1,0 +1,85 @@
+Assignment 3 - Task B: Observed Transmission Spectrum
+Planet: WASP-39 b
+
+OBSERVATION AND SCIENTIFIC SOURCE
+Paper: Early Release Science of the exoplanet WASP-39b with JWST NIRSpec PRISM
+Authors: Z. Rustamkulov et al.
+Journal: Nature 614, 659-663 (2023)
+Online publication date: 2023-01-09
+DOI: https://doi.org/10.1038/s41586-022-05677-y
+NASA Exoplanet Archive bibliography code: 2023Natur.614..659R
+Observing facility: James Webb Space Telescope (JWST)
+Instrument / mode: Near Infrared Spectrograph (NIRSpec), PRISM BOTS
+Programme: Transiting Exoplanet Community Early Release Science, ERS 1366
+Observation date (paper): 2022-07-10
+Source: NASA Exoplanet Archive, Atmospheric Spectroscopy Table
+Archive URL: https://exoplanetarchive.ipac.caltech.edu/cgi-bin/atmospheres/nph-firefly?atmospheres
+Dataset reference: Rustamkulov et al. (2023), supplied NASA .tbl file
+NASA original file: WASP_39_b_3.11466_5087_1.tbl
+Paper baseline reduction: FIREFLy (207 wavelength channels)
+
+SYSTEM PARAMETERS AND PROVENANCE
+Rustamkulov et al. (2023) describe WASP-39 as a G7 star of roughly
+5400 K, hosting a highly inflated Saturn-mass planet with atmospheric
+characteristic temperature of approximately 1200 K. For a numerical
+characterisation, the following values are taken from the named
+independent system-parameter papers.
+
+Mancini et al. 2018:
+  Stellar effective temperature: 5485 +/- 50 K
+  Stellar mass: 0.913 +/- 0.047 solar masses
+  Stellar radius: 0.939 +/- 0.022 solar radii
+  Planet mass: 0.281 +/- 0.032 Jupiter masses
+  Planet radius: 1.279 +/- 0.040 Jupiter radii
+  Equilibrium temperature: 1166 +/- 14 K
+  Orbital period: 4.0552941 +/- 0.0000034 days
+  Semimajor axis: 0.04828 +/- 0.00082 au
+  Orbital inclination: 87.32 +/- 0.17 degrees
+
+ATMOSPHERIC CHEMISTRY IN RUSTAMKULOV ET AL. (2023)
+Robust features detected in the PRISM transmission spectrum:
+  Neutral sodium (Na): 19 sigma; feature around 0.58 um.
+  Water vapour (H2O): 33 sigma; multiple bands around 1-2.2 um.
+  Carbon dioxide (CO2): 28 sigma; prominent feature near 4.3 um.
+  Carbon monoxide (CO): 7 sigma; band near 4.7 um.
+  Grey-cloud opacity: evidence at 21 sigma.
+Tentative / model-dependent interpretation:
+  Sulfur dioxide (SO2): an approximately 4.05-um feature attributed
+  to SO2 at about 2.7 sigma; inferred mixing ratio ~1e-5 in the
+  paper's simplified model. Possible photochemical origin.
+Non-detections:
+  Methane (CH4): not significantly detected at 3.3-3.4 um;
+  model-dependent 3-sigma upper limit VMR < 5e-6 at 0.1-2 mbar.
+  Potassium (K) and hydrogen sulfide (H2S): not detected by PRISM.
+Atmospheric interpretation from the author's thermochemical model grid:
+  Single best-fit enrichment: ~10 times solar metallicity.
+  Single best-fit carbon-to-oxygen ratio: C/O ~0.7;
+  the paper also discusses an approximate upper limit C/O ~0.7.
+  Best-fit grey-cloud opacity: kappa_cld = 10^(-2.07) cm^2/g.
+  These are model-dependent atmospheric interpretations, not direct
+  measurements of absolute molecular abundances in the .dat file.
+
+SPECTRUM PROCESSING AND OUTPUT
+Input file: WASP_39_b_3.11466_5087_1.tbl.
+Wavelength field: CENTRALWAVELNG [microns]
+Depth field: PL_TRANDEP [percent] -> fractional depth = value / 100
+Uncertainty fields: PL_TRANDEPERR1, PL_TRANDEPERR2 [percent];
+fractional symmetric 1-sigma error = (abs(err1)+abs(err2))/200
+Valid saved points: 207
+Discarded rows (invalid values or limit flags): 0
+Wavelength range: 0.53146 - 5.34413 um
+Depth range: 0.02058480 - 0.02276300 (fractional)
+Median 1-sigma uncertainty: 99.2 ppm
+Output columns: wavelength_um transit_depth_fraction uncertainty_fraction
+Plot y-axis: transit depth (Rp/Rstar)^2 in percent, with 1-sigma error bars;
+plot x-axis: logarithmic wavelength.
+No smoothing, interpolation, fitting, or rebinning performed.
+CAUTION: The paper notes that detector saturation affected roughly
+0.8-1.9 um; do not over-interpret spectral structure in this interval.
+
+REFERENCES
+Rustamkulov et al. 2023, Nature 614, 659-663, doi:10.1038/s41586-022-05677-y
+Mancini et al. 2018, A&A 613, A41, doi:10.1051/0004-6361/201732234
+NASA Exoplanet Archive: https://exoplanetarchive.ipac.caltech.edu/overview/WASP-39
+NASA Atmospheric Spectroscopy Table:
+https://exoplanetarchive.ipac.caltech.edu/cgi-bin/atmospheres/nph-firefly?atmospheres
