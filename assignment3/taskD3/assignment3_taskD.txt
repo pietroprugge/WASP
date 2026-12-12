@@ -1,0 +1,100 @@
+ASSIGNMENT 3 - TASK D
+Atmospheric retrieval of WASP-39 b
+
+1. Retrieval setup
+
+The atmospheric model includes the four molecules considered
+in Task A (H2O, CH4, CO2 and CO), molecular absorption,
+collision-induced absorption (H2-H2 and H2-He) and Rayleigh
+scattering.
+
+The retrieval was performed retrieving three parameters: H2O abundance,
+atmospheric temperature and planetary radius.
+
+The final retrieval of the observed JWST NIRSpec PRISM
+transmission spectrum from Task B was performed using 150 live points
+and a tolerance of 0.5, using TauREx 3
+and the Nestle nested sampling optimizer.
+
+2. Fixed parameters
+
+Planetary mass: 0.281 M_J
+Stellar radius: 0.939 R_sun
+Stellar temperature: 5485 K
+He/H2 ratio: 0.17
+Number of atmospheric layers: 100
+Minimum atmospheric pressure: 1e-4 Pa
+Maximum atmospheric pressure: 1e6 Pa
+
+Fixed molecular abundances:
+log10(CH4) = -7.00
+log10(CO2) = -4.34
+log10(CO)  = -2.85
+
+The CO2 and CO abundances were adopted from Lueber et al.
+(2024). The CH4 abundance was fixed below the observational
+upper limit reported by Rustamkulov et al. (2023).
+
+An isothermal temperature profile and vertically constant
+molecular abundances were assumed. No cloud opacity.
+
+3. Retrieved parameters and priors
+
+Planetary radius:
+Gaussian prior with mean 1.279 R_J and standard deviation
+0.040 R_J, based on Mancini et al. (2018).
+
+Atmospheric temperature:
+Uniform prior between 500 and 3000 K.
+
+H2O abundance:
+Log-uniform prior between 1e-12 and 1e-1.
+
+Retrieved parameters and 68 $%$ credible intervals:
+
+Planetary radius = 1.28998 (-0.00043, +0.00040) R_J
+Temperature     = 509.61 (-3.63, +3.84) K
+log_10(H2O)      = -2.90444 (-0.07406, +0.07015)
+
+The retrieved H2O volume mixing ratio is approximately 1.25e-3.
+
+4. Comparison with published values
+
+The retrieved planetary radius is consistent with the value
+of 1.279 +/- 0.040 R_J reported by Mancini et al. (2018).
+The retrieved H2O abundance is close tothe value of log_10(H2O) = -3.10 adopted from Lueber et al. (2024).
+
+The retrieved atmospheric temperature is lower
+than the equilibrium temperature of 1166 +/- 14 K reported
+by Mancini et al. (2018), even if the retrieved atmospheric
+temperature and the equilibrium temperature are not equivalent physical quantities.
+The retrieved temperature is close to the lower boundary
+of its prior (500 K), suggesting that the temperature
+constraint could be affected by the model assumptions.
+
+5. Posterior distributions and spectral comparison
+
+Posterior distributions show relatively narrow constraints
+on the three retrieved parameters.
+
+The retrieved transmission spectrum reproduces the overall
+shape and several absorption features of the observed spectrum, discrepancies remain
+particularly around 2.2, 3.8 and 4.4 micrometers;
+they could be related to the simplified atmospheric
+model and fixed molecular abundances, the isothermal
+temperature profile.
+
+Also the uncertainties are conditional on the adopted
+model and priors and do not include systematic uncertainties.
+
+6. Output files
+
+taskD3/posterior_distributions.png
+taskD3/retrieved_spectrum.png
+taskD3/retrieval_results.npz
+
+References:
+
+Mancini et al. (2018)
+Rustamkulov et al. (2023)
+Lueber et al. (2024)
