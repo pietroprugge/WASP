@@ -1,0 +1,43 @@
+atmosphere:
+
+  spectrum_path: "assignment3/taskB3/WASP-39b_spectrum_assignment3_taskB.dat"
+  output_file: "assignment3/taskF3/retrieved_spectrum.dat"
+
+  temperature: 1166.0  # K
+  n_layers: 100
+  p_min: 1.0e-4       # Pa
+  p_max: 1.0e+6       # Pa
+  he_h2_ratio: 0.17
+
+  planet:
+    mass: 0.281       # Jupiter masses
+    radius: 1.279     # Jupiter radii
+
+  star:
+    radius: 0.939     # Solar radii
+    temperature: 5485.0  # K
+
+  molecules:
+    H2O: -3.10
+    CH4: -7.00
+    CO2: -4.34
+    CO: -2.85
+
+  optimizer:
+    num_live_points: 150
+    tol: 0.5
+
+  fitting:
+    planet_radius:
+      mode: linear
+      prior: gaussian
+      mean: 1.279
+      std: 0.040
+
+    T:
+      mode: linear
+      bounds: [500.0, 3000.0]
+
+    H2O:
+      mode: log
+      bounds: [1.0e-12, 1.0e-1]
