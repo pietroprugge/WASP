@@ -28,8 +28,8 @@ RADIATIVE CONTRIBUTIONS
 Molecular absorption: H2O, CH4, CO2, CO
 Collision-induced absorption: H2-H2, H2-He
 Rayleigh scattering
-Opacity directory: /ca25/ext_volume/group9_/data/xsecs
-CIA directory: /ca25/ext_volume/group9_/data/cia/hitran
+Opacity directory: ../data/xsecs
+CIA directory: ../data/hitran
 
 SPECTRAL OUTPUT
 Binning: FluxBinner of native tm.model() spectrum
