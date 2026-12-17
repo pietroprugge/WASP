@@ -1,0 +1,13 @@
+ forward_model:
+
+  output_file: "assignment3/taskE3/model_spectrum.dat"
+  planet_mass_Mj: 0.28 # in units of Jupiter mass
+  planet_radius_Rj: 1.25 # in units of Jupiter radius
+  star_radius_Rsun: 0.895 # in units of Solar radius
+  star_t_K: 5460.0 # in Kelvin
+  atm_t_K: 1116.0 # in Kelvin
+  n_layers: 100 # number of atmospheric layers
+  p_min_Pa: 1.0e-4 # minimum pressure in Pascals
+  p_max_Pa: 1.0e+6 # maximum pressure in Pascals
+  he_h2_ratio: 0.17 # helium to hydrogen ratio
+  seed: 42

@@ -1,5 +1,6 @@
 import argparse
 from datetime import datetime, timezone
+from daneel.atmosphere import Forward_Model
 from daneel.parameters import Parameters
 from pathlib import Path
 
@@ -7,7 +8,7 @@ import os
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 stderr_fd = os.dup(2)
 devnull = os.open(os.devnull, os.O_WRONLY)
-os.dup2(devnull, 2)
+#os.dup2(devnull, 2)
 
 def main():
     parser = argparse.ArgumentParser(description="Model and analyse exoplanet transits.")
@@ -27,7 +28,7 @@ def main():
     actions.add_argument("-b", "--best", nargs = "+", type = str, choices = ["rf","cnn","tree"] , help="Finding best hyperparamters for our model")
     actions.add_argument("-d", "--detection", nargs = "+", type = str, choices = ["rf","cnn","tree","show"] , help="Run exoplanet detection")
     actions.add_argument("--dream", action="store_true", help="Generate synthetic transit light curves using a GAN")
-    actions.add_argument("-a", "--atmosphere", action="store_true", help="Run atmospheric characterisation")
+    actions.add_argument("-a", "--atmosphere", type=str, choices=["model", "retrieve", "show"], help="Run atmospheric forward model or retrieval")
     parser.add_argument("-o", "--output",nargs = "+", default="lc.png", help="Output image for --transit")
 
     args = parser.parse_args()
@@ -126,11 +127,30 @@ def main():
             gan = DreamGAN(config)
             gan.run()
 
-    elif args.atmosphere:
-        parser.error("atmospheric characterisation is not implemented yet; use --transit")
+    elif args.atmosphere == "retrieve":
+
+        from daneel.atmosphere import AtmosphericRetrieval
+        print("Running atmospheric retrieval...")
+        for config in input_pars:
+            retrieval = AtmosphericRetrieval(config)
+            retrieval.run()
+    elif args.atmosphere == "show":
+        from daneel.atmosphere import AtmosphericRetrieval
+
+        for config in input_pars:
+            retrieval = AtmosphericRetrieval(config)
+            retrieval.show()         
+    
+    elif args.atmosphere == "model":
+        from daneel.atmosphere import forward_model
+        print("Running atmospheric forward model...")
+        for config in input_pars:
+            model = Forward_Model(config)
+            model.run()
 
     finish = datetime.now(timezone.utc)
     print(f"Daneel completed in {(finish - start).total_seconds():.2f}s")
+
 
 
 if __name__ == "__main__":
