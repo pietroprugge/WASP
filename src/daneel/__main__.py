@@ -4,10 +4,10 @@ from daneel.parameters import Parameters
 from pathlib import Path
 
 import os 
-os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
-stderr_fd = os.dup(2)
-devnull = os.open(os.devnull, os.O_WRONLY)
-os.dup2(devnull, 2)
+#os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
+#stderr_fd = os.dup(2)
+#devnull = os.open(os.devnull, os.O_WRONLY)
+#os.dup2(devnull, 2)
 
 def main():
     parser = argparse.ArgumentParser(description="Model and analyse exoplanet transits.")
@@ -127,7 +127,10 @@ def main():
             gan.run()
 
     elif args.atmosphere:
-        parser.error("atmospheric characterisation is not implemented yet; use --transit")
+        from daneel.Atmosphere import model_atmosphere
+        for config in input_pars:
+            modell = model_atmosphere(config)
+            modell.run()
 
     finish = datetime.now(timezone.utc)
     print(f"Daneel completed in {(finish - start).total_seconds():.2f}s")
