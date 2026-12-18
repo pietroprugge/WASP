@@ -138,9 +138,12 @@ def main():
         for config in input_pars:
             retrieval = AtmosphericRetrieval(config)
             retrieval.show()
-            
     elif args.atmosphere == "model":
-        parser.error("Atmospheric forward model not implemented yet.")
+        from daneel.atmosphere import model_atmosphere
+
+        for config in input_pars:
+            modell = model_atmosphere(config)
+            modell.run()
 
     finish = datetime.now(timezone.utc)
     print(f"Daneel completed in {(finish - start).total_seconds():.2f}s")

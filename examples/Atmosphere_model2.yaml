@@ -1,0 +1,30 @@
+Atmosphere:
+  name_plot: "WASP39-b_DI"
+  path_XSEC: "data/atmosphere/xsecs"
+  path_CIA: "data/atmosphere/cia/hitran"
+  path_OUT_SPECTRUM: "assignment3/taskE3"
+  path_OUT_FIGURE: "assignment3/taskE3"
+  type_model: "DI" #we can only create 3 different models (TM,DI,EM) #note to use DI or EM we can only use the guillot 
+  #temperature profile otherwise we cant'use isothermal (we dont have a temperature gradient)
+  Rayleigh: True
+  absorption: True
+  cia: True
+  H2O: 4.4028743467e-04   
+  CH4: 4.2980418363e-06    
+  CO: 1.5282984560e-04         
+  K: 0
+  CO2: 1.4177103811e-03        
+  O2: 5e-2
+  PLANET_MASS_MJ: 0.28
+  PLANET_RADIUS_RJ: 1.25
+  STAR_RADIUS_RSUN: 0.895
+  STAR_T_K: 5460.0
+  TEMP_PROFILE: "guillot" #either guillot or isothermal
+  ATM_T_K: 1116.0 #in case we use a isothermal profile
+  T_IRR: 1200.0 #in case we use a guillot profile
+  N_LAYERS: 100
+  P_MIN_PA: 1e-4
+  P_MAX_PA: 1e6
+  HE_H2_RATIO: 0.17
+
+  
