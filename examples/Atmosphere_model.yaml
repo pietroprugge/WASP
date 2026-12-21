@@ -1,5 +1,8 @@
 Atmosphere:
   name_plot: "WASP39-b_TM"
+  plot_title: "WASP-39 b Synthetic Transmission Spectrum"
+  figure_filename: "spectrum_WASP39-b_TM.png"
+  output_filename: "spectrum_WASP39-b_TM.dat"
   path_XSEC: "../Atmosphere/xsecs"
   path_CIA: "../Atmosphere/hitran"
   path_OUT_SPECTRUM: "assignment3/taskE3"

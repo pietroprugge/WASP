@@ -27,7 +27,9 @@ class model_atmosphere:
         self.OUT_SPECTRUM_path = Path(clf_cfg.get("path_OUT_SPECTRUM"))
         self.OUT_FIGURE_path = Path(clf_cfg.get("path_OUT_FIGURE"))
         self.name = clf_cfg.get("name_plot","planet X")
-
+        self.plot_title = clf_cfg.get("plot_title")
+        self.output_filename = clf_cfg.get("output_filename", f"spectrum_{self.name}.dat")
+        self.figure_filename = clf_cfg.get("figure_filename", f"spectrum{self.name}.png")
         #model 
         self.type_model = clf_cfg.get("type_model", "TM")
 
@@ -156,8 +158,8 @@ class model_atmosphere:
         depth = depth[order]
         uncertainty = np.full(depth.shape, 1e-5, dtype=float)  
 
-        spectrum_path = self.OUT_SPECTRUM_path / f'spectrum_{self.name}.dat'
-        figure_path = self.OUT_FIGURE_path / f'spectrum{self.name}.png'
+        spectrum_path = self.OUT_SPECTRUM_path / self.output_filename
+        figure_path = self.OUT_FIGURE_path / self.figure_filename
 
         # Configure labels, units, colors, and headers for each model type
         if self.type_model == "TM":
@@ -180,6 +182,9 @@ class model_atmosphere:
             header = 'wavelength_um flux uncertainty'
         else:
             raise ValueError(f"Unknown type_model '{self.type_model}'. Use 'TM', 'EM', or 'DI'.")
+
+        if self.plot_title:
+            title = self.plot_title
 
         # Save data with the matching column header
         np.savetxt(
