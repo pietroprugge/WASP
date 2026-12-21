@@ -140,9 +140,11 @@ class AtmosphericRetrieval:
 
     def save_spectrum(self):
         self.output_file.parent.mkdir(parents=True, exist_ok=True)
-        np.savetxt(self.output_file,np.column_stack((
-                self.obs.wavelengthGrid,self.retrieved_spectrum)),
-            header="Wavelength_um Transit_depth")
+        # Ordina le lunghezze d'onda in ordine crescente
+        wlgrid = self.obs.wavelengthGrid
+        model = self.retrieved_spectrum
+        order = np.argsort(wlgrid)
+        np.savetxt(self.output_file, np.column_stack((wlgrid[order], model[order])), header="Wavelength_um Transit_depth")
         print(f"Spectrum saved to: {self.output_file}")
 
     def run(self):
@@ -158,20 +160,83 @@ class AtmosphericRetrieval:
         print("\n=== Atmospheric Retrieval completed ===")
 
     def show(self):
+        from matplotlib.ticker import FormatStrFormatter
+
         self.load_spectrum()
 
-        wavelength, retrieved_spectrum = np.loadtxt(self.output_file, unpack=True)
-        plt.figure(figsize=(10, 5))
-        plt.errorbar(self.obs.wavelengthGrid,self.obs.spectrum,yerr=self.obs.errorBar,fmt=".",label="Observed spectrum")
-        plt.plot(wavelength,retrieved_spectrum,label="Retrieved spectrum")
-        plt.xlabel("Wavelength [µm]")
-        plt.ylabel("Transit depth")
-        plt.title("Atmospheric retrieval")
-        plt.legend()
-        plt.tight_layout()
+        wavelength, retrieved_spectrum = np.loadtxt(
+            self.output_file,
+            unpack=True
+        )
 
-        plot_path = self.output_file.with_suffix(".png")
-        plt.savefig(plot_path, dpi=300, bbox_inches="tight")
+        obs_order = np.argsort(self.obs.wavelengthGrid)
+        model_order = np.argsort(wavelength)
+
+        obs_wl = self.obs.wavelengthGrid[obs_order]
+        obs_depth = self.obs.spectrum[obs_order]
+        obs_error = self.obs.errorBar[obs_order]
+
+        model_wl = wavelength[model_order]
+        model_depth = retrieved_spectrum[model_order]
+
+        fig, ax = plt.subplots(figsize=(11, 5))
+
+        ax.errorbar(
+            obs_wl,
+            100 * obs_depth,
+            yerr=100 * obs_error,
+            fmt='.',
+            color='navy',
+            ecolor='navy',
+            markersize=4,
+            elinewidth=0.9,
+            alpha=0.8,
+            label='Observed spectrum'
+        )
+
+        ax.plot(
+            model_wl,
+            100 * model_depth,
+            color='crimson',
+            lw=1.3,
+            label='Retrieved model'
+        )
+        ax.set_xscale('log')
+
+        ax.set_xticks(
+            [0.6, 0.8, 1, 1.5, 2, 3, 4, 5, 6]
+        )
+        ax.xaxis.set_major_formatter(
+            FormatStrFormatter('%g')
+        )
+
+        ax.set_xlim(
+            obs_wl.min() * 0.95,
+            6
+        )
+
+        ax.tick_params(axis='x', labelsize=10)
+
+        ax.set_xlabel(r'Wavelength $\lambda$ ($\mu$m)')
+        ax.set_ylabel(r'Transit depth $(R_p/R_\star)^2$ (%)')
+
+        ax.set_title(
+            'WASP-39 b Observed Spectrum vs Retrieved Model'
+        )
+
+        ax.grid(True, alpha=0.3)
+        ax.legend(frameon=False)
+
+        fig.tight_layout()
+        plot_path = self.output_file.with_name(
+            "retrieved_spectrum.png"
+        )
+
+        fig.savefig(
+            plot_path,
+            dpi=300,
+            bbox_inches='tight'
+        )
+
         print(f"Plot saved to: {plot_path}")
-
         plt.show()
