@@ -50,19 +50,19 @@ Uniform prior between 500 and 3000 K.
 H2O abundance:
 Log-uniform prior between 1e-12 and 1e-1.
 
-Retrieved parameters and 68 $%$ credible intervals:
+Retrieved parameters and 68% credible intervals:
 
-Planetary radius = 1.28998 (-0.00043, +0.00040) R_J
-Temperature     = 509.61 (-3.63, +3.84) K
-log_10(H2O)      = -2.90444 (-0.07406, +0.07015)
+Planetary radius = 1.289971 (-0.000429, +0.000405) R_J
+Temperature     = 510.135 (-3.800, +3.832) K
+log_10(H2O)      = -2.908485 (-0.079027, +0.071512)
 
-The retrieved H2O volume mixing ratio is approximately 1.25e-3.
+The retrieved H2O volume mixing ratio is approximately 1.23e-3.
 
 4. Comparison with published values
 
 The retrieved planetary radius is consistent with the value
 of 1.279 +/- 0.040 R_J reported by Mancini et al. (2018).
-The retrieved H2O abundance is close tothe value of log_10(H2O) = -3.10 adopted from Lueber et al. (2024).
+The retrieved H2O abundance is close to the value of log_10(H2O) = -3.10 adopted from Lueber et al. (2024).
 
 The retrieved atmospheric temperature is lower
 than the equilibrium temperature of 1166 +/- 14 K reported
