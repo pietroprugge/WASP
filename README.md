@@ -43,7 +43,7 @@ daneel -i <input_file> --transit [--output planet.png]
 - `-d, --detect`: Training a specific classifier model for a specific data set 
 - `--dream`: Training a specific data set with a Generative Adversarial Network 
 - `-b, --best`: searching for the best hypeparameters of the given classifier method
-- `-a, --atmosphere`: Reserved for the course atmosphere exercise
+- `-a, --atmosphere`: modelling an atmosphere (model) or retrieve a specific input spectrum (retrieve)
 - `-o, --output`: Output path for the transit plot (default: `lc.png`)
 
 ### Examples
