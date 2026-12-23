@@ -27,7 +27,7 @@ def main():
     actions.add_argument("-b", "--best", nargs = "+", type = str, choices = ["rf","cnn","tree"] , help="Finding best hyperparamters for our model")
     actions.add_argument("-d", "--detection", nargs = "+", type = str, choices = ["rf","cnn","tree","show"] , help="Run exoplanet detection")
     actions.add_argument("--dream", action="store_true", help="Generate synthetic transit light curves using a GAN")
-    actions.add_argument("-a", "--atmosphere", type=str, choices=["model", "retrieve", "show"], help="Run atmospheric forward model or retrieval")
+    actions.add_argument("-a", "--atmosphere", type=str, choices=["model", "retrieve"], help="Run atmospheric forward model or retrieval")
     parser.add_argument("-o", "--output",nargs = "+", default="lc.png", help="Output image for --transit")
 
     args = parser.parse_args()
@@ -132,11 +132,6 @@ def main():
         for config in input_pars:
             retrieval = AtmosphericRetrieval(config)
             retrieval.run()
-    elif args.atmosphere == "show":
-        from daneel.atmosphere import AtmosphericRetrieval
-
-        for config in input_pars:
-            retrieval = AtmosphericRetrieval(config)
             retrieval.show()
     elif args.atmosphere == "model":
         from daneel.atmosphere import model_atmosphere
