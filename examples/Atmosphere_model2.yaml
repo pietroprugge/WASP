@@ -1,7 +1,10 @@
 Atmosphere:
   name_plot: "WASP39-b_DI"
-  path_XSEC: "data/atmosphere/xsecs"
-  path_CIA: "data/atmosphere/cia/hitran"
+  plot_title: "WASP-39 b Synthetic Transmission Spectrum"
+  figure_filename: "spectrum_WASP39-b_DI.png"
+  output_filename: "spectrum_WASP39-b_DI.dat"
+  path_XSEC: "../Atmosphere/xsecs"
+  path_CIA: "../Atmosphere/hitran"
   path_OUT_SPECTRUM: "assignment3/taskE3"
   path_OUT_FIGURE: "assignment3/taskE3"
   type_model: "DI" #we can only create 3 different models (TM,DI,EM) #note to use DI or EM we can only use the guillot 

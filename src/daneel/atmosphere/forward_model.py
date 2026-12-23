@@ -214,7 +214,6 @@ class model_atmosphere:
         ax.legend(frameon=False)
         fig.tight_layout()
         fig.savefig(figure_path, dpi=300, bbox_inches='tight')
-        plt.show()
 
 
     def run(self):
